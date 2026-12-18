@@ -1,4 +1,4 @@
-import { AUTH_COOKIE } from "@/lib/auth";
+import { AUTH_COOKIE } from "@/lib/session";
 
 export async function POST() {
   const response = Response.json({ ok: true });

@@ -1,6 +1,9 @@
+import { denyUnless } from "@/lib/auth";
 import { updateProductStock } from "@/lib/inventory-service";
 
 export async function POST(req) {
+  const denied = await denyUnless("products");
+  if (denied) return denied;
   try {
     const data = await req.json();
 

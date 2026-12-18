@@ -1,7 +1,10 @@
+import { denyUnless } from "@/lib/auth";
 import { getDb } from "@/lib/mongodb";
 import { ensureInventorySeeded, getStockStatus, toClientLog } from "@/lib/inventory-service";
 
 export async function GET() {
+  const denied = await denyUnless("inventory");
+  if (denied) return denied;
   try {
     await ensureInventorySeeded();
     const db = await getDb();

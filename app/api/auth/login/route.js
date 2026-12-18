@@ -1,4 +1,4 @@
-import { AUTH_COOKIE, createSessionPayload, encodeSession, findUserByCredentials } from "@/lib/auth";
+import { AUTH_COOKIE, createSessionPayload, encodeSession, findUserByCredentials } from "@/lib/session";
 
 export async function POST(req) {
   try {
@@ -14,11 +14,11 @@ export async function POST(req) {
 
     response.headers.append(
       "Set-Cookie",
-      `${AUTH_COOKIE}=${encodeSession(session)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${60 * 60 * 12}`
+      `${AUTH_COOKIE}=${encodeURIComponent(await encodeSession(session))}; Path=/; HttpOnly; SameSite=Lax${process.env.NODE_ENV === 'production' ? '; Secure' : ''}; Max-Age=${60 * 60 * 12}`
     );
 
     return response;
   } catch (error) {
-    return Response.json({ error: error.message }, { status: 500 });
+    return Response.json({ error: "Login unavailable" }, { status: 500 });
   }
 }

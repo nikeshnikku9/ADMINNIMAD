@@ -14,9 +14,10 @@ export default function AdminLoginPage() {
 
 function AdminLoginForm() {
   const searchParams = useSearchParams();
-  const next = searchParams.get("next") || "/admin/dashboard";
-  const [email, setEmail] = useState("admin@nimadzayka.com");
-  const [password, setPassword] = useState("admin12345");
+  const path = searchParams.get("next");
+  const next = /^\/admin\/[a-zA-Z0-9_/-]+$/.test(path) ? path : "/admin/dashboard";
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -53,9 +54,7 @@ function AdminLoginForm() {
         </div>
         <p className="eyebrow">Nimad Zayka ERP</p>
         <h1>Admin Login</h1>
-        <p className="login-copy">
-          Secure access for Super Admin, Inventory Staff and Billing Staff.
-        </p>
+        <p className="login-copy">Sign in with your staff account.</p>
 
         {error && <div className="message">{error}</div>}
 
@@ -73,12 +72,7 @@ function AdminLoginForm() {
           {loading ? "Logging in..." : "Login"}
         </button>
 
-        <div className="demo-logins">
-          <strong>Starter logins:</strong>
-          <span>Super Admin: admin@nimadzayka.com / admin12345</span>
-          <span>Inventory: inventory@nimadzayka.com / stock12345</span>
-          <span>Billing: billing@nimadzayka.com / billing12345</span>
-        </div>
+
       </form>
     </main>
   );

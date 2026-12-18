@@ -1,3 +1,4 @@
+import { denyUnless } from "@/lib/auth";
 import { getDb } from "@/lib/mongodb";
 
 function maskMongoUrl(value) {
@@ -9,6 +10,8 @@ function maskMongoUrl(value) {
 }
 
 export async function GET() {
+  const denied = await denyUnless("users");
+  if (denied) return denied;
   const startedAt = Date.now();
 
   try {

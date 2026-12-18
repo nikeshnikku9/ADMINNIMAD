@@ -1,3 +1,4 @@
+import { denyUnless } from "@/lib/auth";
 import { getDb } from "@/lib/mongodb";
 import {
   cleanProductPayload,
@@ -6,6 +7,8 @@ import {
 } from "@/lib/inventory-service";
 
 export async function GET(req) {
+  const denied = await denyUnless("inventory");
+  if (denied) return denied;
   try {
     await ensureInventorySeeded();
     const db = await getDb();
@@ -59,6 +62,8 @@ export async function GET(req) {
 }
 
 export async function POST(req) {
+  const denied = await denyUnless("products");
+  if (denied) return denied;
   try {
     const data = await req.json();
     const product = cleanProductPayload(data);

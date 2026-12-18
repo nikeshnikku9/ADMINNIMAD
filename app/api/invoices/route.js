@@ -1,3 +1,4 @@
+import { denyUnless } from "@/lib/auth";
 import { getDb } from "@/lib/mongodb";
 import { updateProductStock } from "@/lib/inventory-service";
 
@@ -29,6 +30,8 @@ function calculateInvoice(items, discount = 0) {
 }
 
 export async function GET(req) {
+  const denied = await denyUnless("billing");
+  if (denied) return denied;
   try {
     const db = await getDb();
     const { searchParams } = new URL(req.url);
@@ -58,6 +61,8 @@ export async function GET(req) {
 }
 
 export async function POST(req) {
+  const denied = await denyUnless("billing");
+  if (denied) return denied;
   try {
     const db = await getDb();
     const data = await req.json();

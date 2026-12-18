@@ -1,7 +1,10 @@
+import { denyUnless } from "@/lib/auth";
 import { getDb } from "@/lib/mongodb";
 import { toClientLog } from "@/lib/inventory-service";
 
 export async function GET(req) {
+  const denied = await denyUnless("inventory");
+  if (denied) return denied;
   try {
     const db = await getDb();
     const { searchParams } = new URL(req.url);

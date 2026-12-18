@@ -1,3 +1,4 @@
+import { denyUnless } from "@/lib/auth";
 import { getDb } from "@/lib/mongodb";
 import {
   cleanProductPayload,
@@ -6,6 +7,8 @@ import {
 } from "@/lib/inventory-service";
 
 export async function GET(_req, { params }) {
+  const denied = await denyUnless("inventory");
+  if (denied) return denied;
   try {
     const db = await getDb();
     const product = await db.collection("products").findOne({
@@ -23,6 +26,8 @@ export async function GET(_req, { params }) {
 }
 
 export async function PUT(req, { params }) {
+  const denied = await denyUnless("products");
+  if (denied) return denied;
   try {
     const db = await getDb();
     const id = parseMongoId(params.id);
@@ -58,6 +63,8 @@ export async function PUT(req, { params }) {
 }
 
 export async function DELETE(_req, { params }) {
+  const denied = await denyUnless("products");
+  if (denied) return denied;
   try {
     const db = await getDb();
     const id = parseMongoId(params.id);

@@ -1,7 +1,10 @@
+import { denyUnless } from "@/lib/auth";
 import { getDb } from "@/lib/mongodb";
 import { parseMongoId, updateProductStock } from "@/lib/inventory-service";
 
 export async function DELETE(_req, { params }) {
+  const denied = await denyUnless("billing");
+  if (denied) return denied;
   try {
     const db = await getDb();
     const id = parseMongoId(params.id);

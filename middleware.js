@@ -1,29 +1,15 @@
 import { NextResponse } from "next/server";
 
-const AUTH_COOKIE = "nimad_admin_session";
+import { AUTH_COOKIE, decodeSession } from "@/lib/session";
 
-function decodeSession(value) {
-  if (!value) {
-    return null;
-  }
-
-  try {
-    const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
-    const padded = normalized.padEnd(normalized.length + ((4 - (normalized.length % 4)) % 4), "=");
-    return JSON.parse(atob(padded));
-  } catch {
-    return null;
-  }
-}
-
-export function middleware(request) {
+export async function middleware(request) {
   const { pathname } = request.nextUrl;
 
   if (!pathname.startsWith("/admin") || pathname === "/admin/login") {
     return NextResponse.next();
   }
 
-  const session = decodeSession(request.cookies.get(AUTH_COOKIE)?.value);
+  const session = await decodeSession(request.cookies.get(AUTH_COOKIE)?.value);
 
   if (!session) {
     const loginUrl = new URL("/admin/login", request.url);
@@ -32,6 +18,7 @@ export function middleware(request) {
   }
 
   const routePermissions = [
+    { prefix: "/admin/enquiries", permission: "users" },
     { prefix: "/admin/inventory", permission: "inventory" },
     { prefix: "/admin/products", permission: "products" },
     { prefix: "/admin/pos", permission: "billing" },
