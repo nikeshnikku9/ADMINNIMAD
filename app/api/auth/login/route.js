@@ -1,15 +1,18 @@
-import { AUTH_COOKIE, createSessionPayload, encodeSession, findUserByCredentials } from "@/lib/session";
+import { readAccount } from "@/lib/accounts";
+import { matchesPassword } from "@/lib/passwords";
+import { AUTH_COOKIE, createSessionPayload, encodeSession, findUser } from "@/lib/session";
 
 export async function POST(req) {
   try {
     const { email, password } = await req.json();
-    const user = findUserByCredentials(email, password);
+    const user = findUser(email);
+    const account = user && await readAccount(user.email);
 
-    if (!user) {
+    if (!user || !(await matchesPassword(account, user, password))) {
       return Response.json({ error: "Invalid email or password." }, { status: 401 });
     }
 
-    const session = createSessionPayload(user);
+    const session = createSessionPayload(user, account.revision);
     const response = Response.json({ user: session });
 
     response.headers.append(

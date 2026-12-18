@@ -63,6 +63,7 @@ export default function DashboardPage() {
         }}
       >
 
+        <a href="/admin/change-password" style={card}>Change Password</a>
         <a
           href="/admin/products"
           style={card}

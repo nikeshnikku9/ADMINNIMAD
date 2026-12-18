@@ -1,5 +1,6 @@
 "use client";
 
+import PasswordForm from "@/components/PasswordForm";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { Lock, LogIn } from "lucide-react";
@@ -20,6 +21,8 @@ function AdminLoginForm() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  if (searchParams.has("forgot")) return <PasswordForm reset />;
 
   async function login(event) {
     event.preventDefault();
@@ -71,6 +74,7 @@ function AdminLoginForm() {
           <LogIn size={18} />
           {loading ? "Logging in..." : "Login"}
         </button>
+        <a href="/admin/login?forgot=1" style={{ color: "#facc15" }}>Forgot Password?</a>
 
 
       </form>
