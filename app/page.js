@@ -1,11 +1,12 @@
 import Image from "next/image";
-import { ArrowUpRight, Globe, Instagram, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, BookOpen, Globe, Instagram, MapPin, MessageCircle, Phone } from "lucide-react";
 import styles from "./card.module.css";
 
 const contacts = [
   [MessageCircle, "Order on WhatsApp", "+91 62659 96333", "https://wa.me/916265996333"],
   [Phone, "Call us", "+91 62659 96333", "tel:+916265996333"],
   [Globe, "Visit our website", "www.nimadzayka.com", "https://www.nimadzayka.com"],
+  [BookOpen, "View Brochure", "4 pages · PDF", "/nimad-zayka-brochure.pdf"],
   [Instagram, "Follow on Instagram", "@nimadzayka.in", "https://www.instagram.com/nimadzayka.in"],
   [MapPin, "Find us on Google Maps", "Rajpur, Madhya Pradesh", "https://www.google.com/maps/search/?api=1&query=Nimad+Zayka+Spices+Rajpur+Barwani+Madhya+Pradesh+451447"],
 ];
@@ -41,3 +42,4 @@ export default function Home() {
     </main>
   );
 }
+
